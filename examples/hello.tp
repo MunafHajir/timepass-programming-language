@@ -1,0 +1,15 @@
+// Hello World in timepass
+
+fun main() {
+    println("Hello, World!")
+    println("Welcome to the timepass programming language!")
+
+    // Variables
+    let name = "timepass"
+    var version = 1
+
+    println("Language: " + name)
+    println("Version: " + str(version))
+}
+
+main()

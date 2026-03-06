@@ -1,0 +1,115 @@
+// Closures and higher-order functions in timepass
+
+println("=== Closures ===")
+
+// Counter factory using closures
+fun make_counter(start: int) {
+    var count = start
+    let increment = fun() {
+        count += 1
+        return count
+    }
+    return increment
+}
+
+let counter1 = make_counter(0)
+let counter2 = make_counter(100)
+
+println("counter1: " + str(counter1()))  // 1
+println("counter1: " + str(counter1()))  // 2
+println("counter1: " + str(counter1()))  // 3
+println("counter2: " + str(counter2()))  // 101
+println("counter2: " + str(counter2()))  // 102
+
+// Higher-order functions
+println("\n=== Higher-Order Functions ===")
+
+fun map_list(lst, func) {
+    var result = []
+    for item in lst {
+        append(result, func(item))
+    }
+    return result
+}
+
+fun filter_list(lst, pred) {
+    var result = []
+    for item in lst {
+        if pred(item) {
+            append(result, item)
+        }
+    }
+    return result
+}
+
+fun reduce_list(lst, func, initial) {
+    var acc = initial
+    for item in lst {
+        acc = func(acc, item)
+    }
+    return acc
+}
+
+let numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+// Double each number
+let doubled = map_list(numbers, fun(x) { return x * 2 })
+println("Doubled: " + str(doubled))
+
+// Filter even numbers
+let evens = filter_list(numbers, fun(x) { return x % 2 == 0 })
+println("Evens: " + str(evens))
+
+// Sum all numbers
+let total = reduce_list(numbers, fun(acc, x) { return acc + x }, 0)
+println("Sum: " + str(total))
+
+// Compose: sum of squares of evens
+let even_squares = map_list(evens, fun(x) { return x * x })
+let sum_even_squares = reduce_list(even_squares, fun(acc, x) { return acc + x }, 0)
+println("Sum of squares of evens: " + str(sum_even_squares))
+
+// Currying
+println("\n=== Currying ===")
+
+fun add(x) {
+    return fun(y) {
+        return x + y
+    }
+}
+
+let add5 = add(5)
+let add10 = add(10)
+
+println("add5(3) = " + str(add5(3)))
+println("add10(7) = " + str(add10(7)))
+
+// Memoize
+fun memoize(func) {
+    var cache = {}
+    return fun(x) {
+        let key = str(x)
+        if has(cache, key) {
+            return cache[key]
+        }
+        let result = func(x)
+        cache[key] = result
+        return result
+    }
+}
+
+var fib_calls = 0
+fun slow_fib(n) {
+    fib_calls += 1
+    if n <= 1 { return n }
+    return slow_fib(n - 1) + slow_fib(n - 2)
+}
+
+let fast_fib = memoize(fun(n) {
+    if n <= 1 { return n }
+    return fast_fib(n - 1) + fast_fib(n - 2)
+})
+
+println("fib(15) = " + str(fast_fib(15)))
+println("fib(20) = " + str(fast_fib(20)))
+println("fib(25) = " + str(fast_fib(25)))

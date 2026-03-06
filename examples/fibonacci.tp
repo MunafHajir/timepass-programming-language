@@ -1,0 +1,67 @@
+// Fibonacci in timepass — recursive and iterative
+
+// Recursive Fibonacci
+fun fib_recursive(n: int) -> int {
+    if n <= 1 {
+        return n
+    }
+    return fib_recursive(n - 1) + fib_recursive(n - 2)
+}
+
+// Iterative Fibonacci (much faster)
+fun fib_iterative(n: int) -> int {
+    if n <= 1 {
+        return n
+    }
+    var a = 0
+    var b = 1
+    var i = 2
+    while i <= n {
+        var temp = a + b
+        a = b
+        b = temp
+        i += 1
+    }
+    return b
+}
+
+// Generate first N fibonacci numbers
+fun fib_list(n: int) -> list {
+    var result = []
+    var i = 0
+    while i < n {
+        append(result, fib_iterative(i))
+        i += 1
+    }
+    return result
+}
+
+println("=== Fibonacci ===")
+
+println("Recursive fib(10) = " + str(fib_recursive(10)))
+println("Iterative fib(30) = " + str(fib_iterative(30)))
+
+println("First 15 fibonacci numbers:")
+let nums = fib_list(15)
+for n in nums {
+    print(str(n) + " ")
+}
+println("")
+
+// Fibonacci with memoization using a map
+var memo = {}
+
+fun fib_memo(n: int) -> int {
+    if n <= 1 {
+        return n
+    }
+    let key = str(n)
+    if has(memo, key) {
+        return memo[key]
+    }
+    let result = fib_memo(n - 1) + fib_memo(n - 2)
+    memo[key] = result
+    return result
+}
+
+println("Memoized fib(40) = " + str(fib_memo(40)))

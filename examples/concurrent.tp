@@ -1,0 +1,90 @@
+// Concurrency in timepass — goroutines and channels
+
+// Simple goroutine with channel
+println("=== Goroutines & Channels ===")
+
+let ch = chan()
+
+// Launch a goroutine to compute something
+go {
+    var sum = 0
+    for i in range(100) {
+        sum += i
+    }
+    ch <- sum
+}
+
+// Receive the result from the goroutine
+let result = <-ch
+println("Sum of 0..99 (via goroutine): " + str(result))
+
+// Multiple goroutines feeding into one channel
+let results_ch = chan()
+
+fun compute_square(n: int, out: channel) {
+    out <- n * n
+}
+
+var total = 0
+var count = 5
+
+for i in range(count) {
+    go {
+        compute_square(i + 1, results_ch)
+    }
+}
+
+// Collect results
+var collected = 0
+while collected < count {
+    let sq = <-results_ch
+    total += sq
+    collected += 1
+}
+
+println("Sum of squares 1..5: " + str(total))
+
+// Fan-out / fan-in pattern
+println("\n=== Fan-out Pipeline ===")
+
+let numbers = chan()
+let doubled = chan()
+let done = chan()
+
+// Producer: send numbers 1-5
+go {
+    for i in range(1, 6) {
+        numbers <- i
+    }
+    numbers <- -1  // sentinel to stop
+}
+
+// Worker: double each number
+go {
+    while true {
+        let n = <-numbers
+        if n == -1 {
+            done <- 1
+            break
+        }
+        doubled <- n * 2
+    }
+}
+
+// Consumer: collect results
+go {
+    <-done  // wait for worker to finish
+    done <- 2  // signal consumer ready
+}
+
+var items = 0
+var sum2 = 0
+while items < 5 {
+    let val = <-doubled
+    sum2 += val
+    println("  Received doubled value: " + str(val))
+    items += 1
+}
+
+println("Sum of doubled values: " + str(sum2))
+println("Done!")

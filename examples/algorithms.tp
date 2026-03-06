@@ -1,0 +1,162 @@
+// Classic algorithms implemented in timepass
+
+println("=== Sorting Algorithms ===")
+
+// Bubble Sort
+fun bubble_sort(arr) {
+    let n = len(arr)
+    var sorted = []
+    for item in arr { append(sorted, item) }
+
+    var i = 0
+    while i < n - 1 {
+        var j = 0
+        while j < n - i - 1 {
+            if sorted[j] > sorted[j + 1] {
+                let temp = sorted[j]
+                sorted[j] = sorted[j + 1]
+                sorted[j + 1] = temp
+            }
+            j += 1
+        }
+        i += 1
+    }
+    return sorted
+}
+
+// Binary Search
+fun binary_search(arr, target) {
+    var low = 0
+    var high = len(arr) - 1
+    while low <= high {
+        let mid = (low + high) / 2
+        if arr[mid] == target {
+            return mid
+        } elif arr[mid] < target {
+            low = mid + 1
+        } else {
+            high = mid - 1
+        }
+    }
+    return -1
+}
+
+let unsorted = [64, 34, 25, 12, 22, 11, 90, 45, 7, 3]
+println("Unsorted: " + str(unsorted))
+
+let sorted = bubble_sort(unsorted)
+println("Bubble sorted: " + str(sorted))
+
+let idx = binary_search(sorted, 34)
+println("Binary search for 34: index " + str(idx))
+
+println("Built-in sort: " + str(sort(unsorted)))
+
+println("\n=== String Algorithms ===")
+
+// Check if palindrome
+fun is_palindrome(s: str) -> bool {
+    let r = reverse(s)
+    return s == r
+}
+
+let words = ["racecar", "hello", "level", "timepass", "noon", "world"]
+for w in words {
+    if is_palindrome(w) {
+        println(w + " is a palindrome")
+    } else {
+        println(w + " is NOT a palindrome")
+    }
+}
+
+// Word frequency count
+fun word_count(text: str) {
+    let words = split(text, " ")
+    var freq = {}
+    for w in words {
+        let w2 = lower(trim(w))
+        if w2 == "" { continue }
+        let key = w2
+        if has(freq, key) {
+            freq[key] += 1
+        } else {
+            freq[key] = 1
+        }
+    }
+    return freq
+}
+
+println("\n=== Word Frequency ===")
+let text = "the quick brown fox jumps over the lazy dog the fox"
+let freq = word_count(text)
+println("Frequencies in: '" + text + "'")
+let ks = keys(freq)
+for k in ks {
+    println("  " + str(k) + ": " + str(freq[k]))
+}
+
+println("\n=== Math ===")
+
+// Prime check
+fun is_prime(n: int) -> bool {
+    if n < 2 { return false }
+    if n == 2 { return true }
+    if n % 2 == 0 { return false }
+    var i = 3
+    while i * i <= n {
+        if n % i == 0 { return false }
+        i += 2
+    }
+    return true
+}
+
+// Sieve of Eratosthenes
+fun primes_up_to(limit: int) {
+    var sieve = []
+    var i = 0
+    while i <= limit {
+        append(sieve, true)
+        i += 1
+    }
+    sieve[0] = false
+    sieve[1] = false
+    var p = 2
+    while p * p <= limit {
+        if sieve[p] {
+            var multiple = p * p
+            while multiple <= limit {
+                sieve[multiple] = false
+                multiple += p
+            }
+        }
+        p += 1
+    }
+    var result = []
+    var j = 0
+    while j <= limit {
+        if sieve[j] { append(result, j) }
+        j += 1
+    }
+    return result
+}
+
+let primes = primes_up_to(50)
+println("Primes up to 50: " + str(primes))
+println("Number of primes: " + str(len(primes)))
+
+// GCD
+fun gcd(a: int, b: int) -> int {
+    while b != 0 {
+        let temp = b
+        b = a % b
+        a = temp
+    }
+    return a
+}
+
+fun lcm(a: int, b: int) -> int {
+    return a / gcd(a, b) * b
+}
+
+println("GCD(48, 18) = " + str(gcd(48, 18)))
+println("LCM(12, 18) = " + str(lcm(12, 18)))

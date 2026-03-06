@@ -1,0 +1,77 @@
+// Structs and instances in timepass
+
+struct Point {
+    x: int,
+    y: int
+}
+
+struct Person {
+    name: str,
+    age: int,
+    email: str
+}
+
+struct Rectangle {
+    origin: str,
+    width: int,
+    height: int
+}
+
+// Functions that work with structs
+fun distance(p1: Point, p2: Point) -> float {
+    let dx = p2.x - p1.x
+    let dy = p2.y - p1.y
+    return sqrt(float(dx * dx + dy * dy))
+}
+
+fun greet_person(p: Person) -> str {
+    return "Hi! I'm " + p.name + ", age " + str(p.age)
+}
+
+fun rect_area(r: Rectangle) -> int {
+    return r.width * r.height
+}
+
+fun rect_perimeter(r: Rectangle) -> int {
+    return 2 * (r.width + r.height)
+}
+
+println("=== Structs Demo ===")
+
+// Creating instances
+let origin = Point{x: 0, y: 0}
+let p1 = Point{x: 3, y: 4}
+let p2 = Point{x: 6, y: 8}
+
+println("Point p1: (" + str(p1.x) + ", " + str(p1.y) + ")")
+println("Distance from origin to p1: " + str(distance(origin, p1)))
+println("Distance from p1 to p2: " + str(distance(p1, p2)))
+
+let alice = Person{name: "Alice", age: 30, email: "alice@example.com"}
+let bob = Person{name: "Bob", age: 25, email: "bob@example.com"}
+
+println(greet_person(alice))
+println(greet_person(bob))
+
+let rect = Rectangle{origin: "0,0", width: 10, height: 5}
+println("Rectangle area: " + str(rect_area(rect)))
+println("Rectangle perimeter: " + str(rect_perimeter(rect)))
+
+// Mutating struct fields
+var counter = Point{x: 0, y: 0}
+println("Counter start: (" + str(counter.x) + ", " + str(counter.y) + ")")
+counter.x = 10
+counter.y = 20
+println("Counter after mutation: (" + str(counter.x) + ", " + str(counter.y) + ")")
+
+// List of structs
+var people = [
+    Person{name: "Charlie", age: 22, email: "charlie@example.com"},
+    Person{name: "Diana", age: 35, email: "diana@example.com"},
+    Person{name: "Eve", age: 28, email: "eve@example.com"}
+]
+
+println("\n=== All People ===")
+for p in people {
+    println("  " + p.name + " (age " + str(p.age) + ")")
+}
